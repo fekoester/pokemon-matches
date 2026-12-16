@@ -1,0 +1,20 @@
+{
+ "format": "gen9vgc2025regi",
+ "n_battles": 294752,
+ "k": 30,
+ "pairs": 435,
+ "median_pair_battles": 8205.0,
+ "transitive_share": 0.9634459645462236,
+ "cyclic_share": 0.0365540354537767,
+ "cyclic_noise_expected": 0.008013050355333352,
+ "cyclic_beyond_noise_share": 0.02854098509844335,
+ "disc1_lambda": 0.621720772756654,
+ "disc1_share_of_cyclic": 0.44658577662601295,
+ "disc_lambdas": [
+  0.621720772756654,
+  0.44263997742239863,
+  0.3663907191918965,
+  0.22554696198025978,
+  0.18617729097042648
+ ]
+}

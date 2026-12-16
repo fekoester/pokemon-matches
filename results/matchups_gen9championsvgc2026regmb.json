@@ -1,0 +1,20 @@
+{
+ "format": "gen9championsvgc2026regmb",
+ "n_battles": 253935,
+ "k": 30,
+ "pairs": 435,
+ "median_pair_battles": 6812.0,
+ "transitive_share": 0.8758208764496537,
+ "cyclic_share": 0.12417912355034563,
+ "cyclic_noise_expected": 0.016049799599560207,
+ "cyclic_beyond_noise_share": 0.10812932395078542,
+ "disc1_lambda": 1.0303547644780424,
+ "disc1_share_of_cyclic": 0.5784383176552449,
+ "disc_lambdas": [
+  1.0303547644780424,
+  0.5875385255525019,
+  0.44083343359911575,
+  0.31769605296595704,
+  0.2231403023887153
+ ]
+}

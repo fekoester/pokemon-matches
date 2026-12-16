@@ -1,0 +1,23 @@
+{
+ "gen9ou": {
+  "label": "Gen 9 OU",
+  "eta": -0.14795843317890517,
+  "se": 0.18246335898872337,
+  "n_species_months": 3618,
+  "months": 36
+ },
+ "gen9nationaldex": {
+  "label": "Gen 9 National Dex",
+  "eta": 0.21260241294829155,
+  "se": 0.14895966240265895,
+  "n_species_months": 4576,
+  "months": 36
+ },
+ "gen9doublesou": {
+  "label": "Gen 9 Doubles OU",
+  "eta": -0.12277525054905113,
+  "se": 0.10682314795342157,
+  "n_species_months": 4527,
+  "months": 36
+ }
+}
