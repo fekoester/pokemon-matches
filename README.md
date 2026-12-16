@@ -21,16 +21,16 @@ Fitting `P(win) = sigmoid(alpha + beta * (r1 - r2))` per format. Elo assumes 100
 
 | Format | 100 rating points = | beta / Elo slope |
 |---|---|---|
-| Gen 9 OU | 57% | 0.47 |
+| Gen 9 OU | 57% | 0.46 |
 | VGC 2025 Reg I | 57% | 0.49 |
-| Gen 9 Random Battle | 54% | 0.30 |
-| Champions VGC 2026 Reg M-B | 61% | 0.79 |
-| Gen 5 Random Battle | 52% | 0.11 |
+| Gen 9 Random Battle | 54% | 0.29 |
+| Champions VGC 2026 Reg M-B | 55% | 0.38 |
+| Gen 5 Random Battle | 51% | 0.10 |
 
 Ratings are noisy estimates of skill, and noise in the predictor flattens the curve. As a rough estimate, with
 K = 40 the stationary Elo noise is sigma^2 ~ K/(8c) with c = ln10/1600, about 60 points, so at matched ratings
-the true skill gaps are small. The K-factor fitted from the rating changes is **50 below 1300 and 40 above**, in
-every format ([elo_k.png](figures/elo_k.png)). Player 1 wins 49.6% to 50.2%: no seat bias in the saved replays.
+the true skill gaps are small. The K-factor fitted from the rating changes is **50 below 1300 and 40 above** in
+the Gen 9 formats (older ladders differ, e.g. Gen 5 Random Battle) ([elo_k.png](figures/elo_k.png)). Player 1 wins 49.6% to 50.2%: no seat bias in the saved replays.
 
 ### 2. Popular is not the same as strong
 ![VGC 2025 Reg I: usage vs strength](figures/species_gen9vgc2025regi.png)
@@ -43,8 +43,10 @@ Win-rate effect of having a species on the team, at equal ratings, against how o
   Pokémon, **Incineroar (34% of teams), is −3.4 points**; Urshifu-Rapid-Strike −7.
 - **Gen 9 OU** ([figure](figures/species_gen9ou.png)) is balanced: effects within about ±3 points. Iron Treads,
   Raging Bolt and Zamazenta are the strongest; Gliscor (−3.2) and Toxapex (−2.5) the weakest.
-- **Champions VGC M-B** ([figure](figures/species_gen9championsvgc2026regmb.png)): Froslass and Basculegion
-  on top. Hatterene's −11 is too large to be the Pokémon alone and is not yet checked.
+- **Champions VGC M-B** ([figure](figures/species_gen9championsvgc2026regmb.png)): once bots are removed the
+  effects are small: Zoroark-Hisui +5, Camerupt +5 and Tsareena +4 among rarer picks, Floette-Eternal +3 at 10% usage;
+  Dragapult, Meowscarada, Kangaskhan and Sceptile about −4; the 25% staples (Incineroar, Garchomp, Whimsicott) −2. With the bots in, Hatterene looked like
+  −11 points: see [Bots](#bots-and-the-hatterene-lesson).
 
 Only formats with team preview: without it, the loser reveals more of their team than the winner.
 
@@ -55,22 +57,22 @@ Under pure noise the cyclic part would be about (pairs − K + 1) in Fisher-weig
 
 | Format | Ranking | Cycles | of which noise |
 |---|---|---|---|
-| Gen 9 OU | 77% | **23%** | 5% |
-| Champions VGC M-B | 88% | 12% | 2% |
+| Gen 9 OU | 76% | **24%** | 6% |
+| Champions VGC M-B | 71% | 29% | 18% |
 | VGC 2025 Reg I | 96% | 4% | 1% |
 
 ![Gen 9 OU disc game](figures/discgame_gen9ou.png)
 
 The cyclic part as a *disc game* (Balduzzi et al., 2019): the real Schur form of the cyclic matrix gives each
 species a point in the plane, and a beats b when b lies counter-clockwise from a, by the area of the triangle
-with the centre. In Gen 9 OU this disc carries 31% of the cycles. VGC discs:
+with the centre. In Gen 9 OU this disc carries 30% of the cycles. Champions M-B has fewer battles per pair, so much of its cyclic part is noise. VGC discs:
 [Reg I](figures/discgame_gen9vgc2025regi.png), [Champions M-B](figures/discgame_gen9championsvgc2026regmb.png).
 
 ### 4. Skill or dice?
 ![Win rate by net critical hits](figures/luck_crits.png)
 
 One critical hit more than the opponent is worth about **+6 points** of win rate in Gen 9 OU and Random Battle,
-+4 in VGC Reg I and +12 in Champions VGC. Across nine formats, crits, misses and full paralysis explain several
++4 in VGC Reg I and +11 in Champions VGC. Across nine formats, crits, misses and full paralysis explain several
 times more of the outcome than the rating gap does:
 
 ![Skill vs dice](figures/luck_vs_skill.png)
@@ -85,9 +87,24 @@ Share of teams per species and month, in order of arrival. Bans and new Pokémon
 ban in 2025). VGC across all Gen 9 regulations: [meta_vgc.png](figures/meta_vgc.png).
 
 **Usage does not chase last month's win rate.** Fitting the replicator equation
-`log(u_{t+1}/u_t) = eta * (w_t − 0.5) + month effect` gives eta = −0.15 ± 0.18 (Gen 9 OU), 0.21 ± 0.15
-(National Dex), −0.12 ± 0.11 (Doubles OU) ([figure](figures/replicator.png)). Monthly win rates are noisy, which
+`log(u_{t+1}/u_t) = eta * (w_t − 0.5) + month effect` gives eta = −0.07 ± 0.18 (Gen 9 OU), −0.04 ± 0.12
+(National Dex), −0.20 ± 0.10 (Doubles OU) ([figure](figures/replicator.png)). Monthly win rates are noisy, which
 pulls eta towards zero, so a small real response could hide; a large one would show.
+
+## Bots and the Hatterene lesson
+![Bot share by format](figures/bots_by_format.png)
+
+The first version of this analysis had Hatterene at **−11 points** in Champions VGC M-B, with a raw win rate of 31%.
+Eleven accounts of the same naming pattern played 20,128 of its 25,783 games: each 85 to 130 battles a day, always
+with one of two teams, winning 11% to 37%, with ratings stuck at the 1000 floor. Elo cannot go below the floor,
+so the rating correction treats them as ordinary 1000-rated players, and their losses were blamed on their team.
+
+Bot-like accounts are flagged by volume: at least 500 battles and on average at least 50 per active day
+(about 8 hours of VGC, every day). That is **2,755 of 6.85 million accounts, playing 4.4% of all battle sides**,
+but 30% in Champions VGC M-B, 21% in Gen 4 OU (likely AI research agents on the old-generation ladders) and 17% in
+Champions M-C. **All results here leave their battles out** (31.8M battles remain); set `POKEMON_KEEP_BOTS=1` to
+keep them. Removing them changed Champions M-B a lot (two thirds of its rated battles involved a bot; Hatterene
+dropped below the usage cut-off, and 100 rating points went from 61% to 55%) and the other formats very little.
 
 ## Data
 
@@ -113,6 +130,7 @@ python3 download_smogon.py survey && python3 download_smogon.py fetch --workers 
 | File | What it does |
 |---|---|
 | `build.py` | Parses every battle log into `data/tables/battles/*.parquet`: players, ratings before and after, winner, how it ended, teams, Pokémon brought, leads, crits, misses, full paralysis |
+| `analysis/accounts.py` | Flags bot-like accounts (volume per active day); all other analyses leave their battles out |
 | `analysis/ratings.py` | Rating calibration, Elo K-factor, seat bias; `results/formats.csv` lists all 203 formats |
 | `analysis/species.py` | Rating-corrected species strength vs usage |
 | `analysis/matchups.py` | Matchup matrix, Hodge decomposition, disc games |

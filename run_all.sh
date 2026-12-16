@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 PY=.venv/bin/python
 T0=$(date +%s)
 $PY build.py --workers 8
-for step in ratings species matchups luck metagame; do
+for step in accounts ratings species matchups luck metagame; do
   echo "=== $step"
   $PY analysis/$step.py 2>&1 | grep -v -i -e warning -e "include_groups" || { echo "FAILED: $step"; exit 1; }
 done

@@ -1,20 +1,20 @@
 {
  "format": "gen9ou",
- "n_battles": 687818,
+ "n_battles": 654036,
  "k": 30,
  "pairs": 435,
- "median_pair_battles": 12474.0,
- "transitive_share": 0.7661589736377694,
- "cyclic_share": 0.2338410263622303,
- "cyclic_noise_expected": 0.04938871028570518,
- "cyclic_beyond_noise_share": 0.18445231607652512,
- "disc1_lambda": 0.4219307018231268,
- "disc1_share_of_cyclic": 0.31495023855782034,
+ "median_pair_battles": 11641.0,
+ "transitive_share": 0.7622959687115318,
+ "cyclic_share": 0.2377040312884676,
+ "cyclic_noise_expected": 0.05567034195446096,
+ "cyclic_beyond_noise_share": 0.18203368933400663,
+ "disc1_lambda": 0.4046959280805968,
+ "disc1_share_of_cyclic": 0.2979675755123803,
  "disc_lambdas": [
-  0.4219307018231268,
-  0.37629203458985416,
-  0.2624342826354691,
-  0.21836552397558326,
-  0.1887810956556923
+  0.4046959280805968,
+  0.3747442531886185,
+  0.26838278440779384,
+  0.21110499328191354,
+  0.18765767709341802
  ]
 }

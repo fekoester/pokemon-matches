@@ -1,20 +1,20 @@
 {
  "format": "gen9vgc2025regi",
- "n_battles": 294752,
+ "n_battles": 294067,
  "k": 30,
  "pairs": 435,
- "median_pair_battles": 8205.0,
- "transitive_share": 0.9634459645462236,
- "cyclic_share": 0.0365540354537767,
- "cyclic_noise_expected": 0.008013050355333352,
- "cyclic_beyond_noise_share": 0.02854098509844335,
- "disc1_lambda": 0.621720772756654,
- "disc1_share_of_cyclic": 0.44658577662601295,
+ "median_pair_battles": 8202.0,
+ "transitive_share": 0.9632670767696572,
+ "cyclic_share": 0.03673292323034214,
+ "cyclic_noise_expected": 0.008055479097503865,
+ "cyclic_beyond_noise_share": 0.028677444132838275,
+ "disc1_lambda": 0.6195959624057717,
+ "disc1_share_of_cyclic": 0.44359667520411655,
  "disc_lambdas": [
-  0.621720772756654,
-  0.44263997742239863,
-  0.3663907191918965,
-  0.22554696198025978,
-  0.18617729097042648
+  0.6195959624057717,
+  0.44355538029998504,
+  0.36590346665703116,
+  0.22642098501434196,
+  0.18658728106044384
  ]
 }

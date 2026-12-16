@@ -22,6 +22,7 @@ FIG = os.path.join(ROOT, "figures")
 RES = os.path.join(ROOT, "results")
 BATTLES = os.path.join(DATA, "tables", "battles", "*.parquet")
 DB = os.path.join(DATA, "pokemon.duckdb")
+ACCOUNTS = os.path.join(DATA, "tables", "accounts.parquet")  # written by analysis/accounts.py
 
 # categorical slots in fixed order (validated reference palette); text stays in the text inks
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
@@ -55,12 +56,24 @@ def mem_limit_gb(cap=10, floor=4):
     return int(max(floor, min(cap, avail / 2)))
 
 
-def connect(threads=6):
+def connect(threads=6, drop_bots=None):
+    """DuckDB with views 'battles' and 'rated'. Battles with a bot-like account (analysis/accounts.py) are left out
+    unless drop_bots=False or the environment variable POKEMON_KEEP_BOTS=1 is set."""
+    if drop_bots is None:
+        drop_bots = os.environ.get("POKEMON_KEEP_BOTS") != "1"
     c = duckdb.connect()
     c.sql(f"SET threads TO {threads}")
     c.sql("SET TimeZone = 'UTC'")
     c.sql(f"SET memory_limit = '{mem_limit_gb()}GB'")
-    c.sql(f"create view battles as select * from read_parquet('{BATTLES}')")
+    if drop_bots and os.path.exists(ACCOUNTS):
+        c.sql(f"create table heavy as select pid from read_parquet('{ACCOUNTS}') where heavy")
+        c.sql(f"""create view battles as select * from read_parquet('{BATTLES}')
+                  where (p1_id is null or p1_id not in (select pid from heavy))
+                    and (p2_id is null or p2_id not in (select pid from heavy))""")
+    else:
+        if drop_bots:
+            print("note: data/tables/accounts.parquet missing, run analysis/accounts.py to drop bot battles")
+        c.sql(f"create view battles as select * from read_parquet('{BATTLES}')")
     # decisive rated battles with both ratings: the default sample for rating-based analyses
     c.sql("""create view rated as select *, (winner = 1)::int as p1_won, r1 - r2 as dr
              from battles where rated and winner in (1, 2) and r1 is not null and r2 is not null
