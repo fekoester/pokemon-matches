@@ -11,5 +11,10 @@ for step in accounts ratings species matchups luck metagame; do
   $PY analysis/$step.py 2>&1 | grep -v -i -e warning -e "include_groups" || { echo "FAILED: $step"; exit 1; }
 done
 echo "=== Japanese figures"
+mkdir -p data/ref/pokeapi
+for f in pokemon_species_names pokemon_form_names pokemon_forms pokemon pokemon_species; do
+  [ -f data/ref/pokeapi/$f.csv ] || curl -sSfL -o data/ref/pokeapi/$f.csv \
+    https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/$f.csv
+done
 $PY analysis/translate.py | tail -1
 echo "=== all done in $(( $(date +%s) - T0 )) s; figures in figures/, numbers in results/"
