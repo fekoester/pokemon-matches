@@ -98,9 +98,27 @@ def style():
     })
 
 
+def place_labels(texts, ax, **kw):
+    """adjust_text, remembering each label's anchor and the connector lines it draws, so that translate.py can
+    put the labels back and place them again once their text (and width) has changed."""
+    from adjustText import adjust_text
+    before = set(ax.get_children())
+    for t in texts:
+        t._anchor = t.get_position()
+    adjust_text(texts, ax=ax, arrowprops=dict(arrowstyle="-", color=NEUTRAL, lw=0.6), **kw)
+    ax._placed_labels = list(texts)
+    ax._label_artists = [a for a in ax.get_children() if a not in before and a not in texts]
+
+
 def savefig(fig, name):
     os.makedirs(FIG, exist_ok=True)
     path = os.path.join(FIG, f"{name}.png")
     fig.savefig(path)
+    # keep the figure object too, so analysis/translate.py can redraw it in another language without the data
+    import pickle
+    cache = os.path.join(DATA, "figcache")
+    os.makedirs(cache, exist_ok=True)
+    with open(os.path.join(cache, f"{name}.pkl"), "wb") as f:
+        pickle.dump(fig, f)
     plt.close(fig)
     print("wrote", path)

@@ -27,7 +27,7 @@ from scipy.linalg import schur
 from scipy.special import expit
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DIV, NEUTRAL, RES, SERIES, TEXT, TEXT2, connect, save_result, savefig, style  # noqa: E402
+from common import DIV, NEUTRAL, RES, SERIES, TEXT, TEXT2, connect, place_labels, save_result, savefig, style  # noqa: E402
 from species import LABEL, species_table  # noqa: E402
 
 import matplotlib.pyplot as plt  # noqa: E402
@@ -118,7 +118,6 @@ def run(c, fmt, k, months):
     savefig(fig, f"matchups_{fmt}")
 
     # --- figure 2: top disc game
-    from adjustText import adjust_text
     fig, ax = plt.subplots(figsize=(7.5, 7.5))
     rmax = 1.1 * np.abs(pos).max()
     for rr in (rmax / 3, 2 * rmax / 3):
@@ -138,7 +137,7 @@ def run(c, fmt, k, months):
             "with the centre.\nRanking removed; shows the cyclic part only. "
             f"This disc carries {100 * res['disc1_share_of_cyclic']:.0f}% of it.",
             transform=ax.transAxes, fontsize=8.5, color=TEXT2, va="top")
-    adjust_text(texts, ax=ax, arrowprops=dict(arrowstyle="-", color=NEUTRAL, lw=0.6))
+    place_labels(texts, ax)
     savefig(fig, f"discgame_{fmt}")
 
 

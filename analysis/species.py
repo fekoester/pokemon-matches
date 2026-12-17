@@ -24,7 +24,7 @@ from scipy.optimize import minimize
 from scipy.special import expit
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import NEUTRAL, RES, SERIES, TEXT, TEXT2, connect, savefig, style  # noqa: E402
+from common import NEUTRAL, RES, SERIES, TEXT, TEXT2, connect, place_labels, savefig, style  # noqa: E402
 
 import matplotlib.pyplot as plt  # noqa: E402
 
@@ -97,7 +97,6 @@ def species_table(c, fmt, months=12, min_games=3000, lam=1.0):
 
 
 def plot(df, fmt, n, months):
-    from adjustText import adjust_text
     style()
     d = df[df.usage >= 0.01]
     fig, ax = plt.subplots(figsize=(9, 6.5))
@@ -120,7 +119,7 @@ def plot(df, fmt, n, months):
     ax.legend(loc="lower left", fontsize=8.5)
     ax.text(0, -0.1, f"{n:,} rated battles, last {months} months; species on at least 1% of teams; bars: 95% CI",
             transform=ax.transAxes, fontsize=8.5, color=TEXT2, va="top")
-    adjust_text(texts, ax=ax, arrowprops=dict(arrowstyle="-", color=NEUTRAL, lw=0.6))
+    place_labels(texts, ax)
     savefig(fig, f"species_{fmt}")
 
 

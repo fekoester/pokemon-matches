@@ -1,5 +1,7 @@
 # Competitive Pokémon: 34.7 million Showdown battles
 
+English | [日本語](README.ja.md)
+
 What do 34.7 million public battles on [Pokémon Showdown](https://pokemonshowdown.com) tell us about
 competitive Pokémon? How much does a rating gap matter, which Pokémon win more than their players' ratings
 predict, whether the metagame is a ranking or rock-paper-scissors, how much of a battle the dice decide, and how
@@ -136,6 +138,7 @@ python3 download_smogon.py survey && python3 download_smogon.py fetch --workers 
 | `analysis/matchups.py` | Matchup matrix, Hodge decomposition, disc games |
 | `analysis/luck.py` | Crits, misses and full paralysis vs rating |
 | `analysis/metagame.py` | Monthly usage heatmaps and the replicator test |
+| `analysis/translate.py` | Redraws every figure in Japanese (`figures/ja/`); Pokémon names from PokeAPI (`names_ja.py`), other text from `text_ja.py` |
 
 ## License
 

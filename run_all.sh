@@ -10,4 +10,6 @@ for step in accounts ratings species matchups luck metagame; do
   echo "=== $step"
   $PY analysis/$step.py 2>&1 | grep -v -i -e warning -e "include_groups" || { echo "FAILED: $step"; exit 1; }
 done
+echo "=== Japanese figures"
+$PY analysis/translate.py | tail -1
 echo "=== all done in $(( $(date +%s) - T0 )) s; figures in figures/, numbers in results/"
